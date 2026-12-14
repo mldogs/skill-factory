@@ -1,0 +1,50 @@
+background = "#09121e"
+fonts = ["Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"]
+
+[video]
+width = 540
+height = 960
+fps = 24
+duration = 18
+
+[palette]
+ink = "#fbf8ed"
+soft = "#aec1d9"
+rail = "#22354a"
+stop = "#ff6471"
+
+[labels]
+question = ["КТО ПРИДЁТ", "ПЕРВЫМ?"]
+result = ["ПОБЕДИЛ {winner}", "ПОЧЕМУ?"]
+tie = ["НИЧЬЯ", "ПОЧЕМУ?"]
+again = ["СЛЕДИ", "ЗА ПАУЗОЙ"]
+choose = "Выбери дорожку"
+replay = "Повтор"
+formula = "{run:g} с + {rest:g} с паузы"
+steady = "{run:g} с без остановок"
+total = "{a:g} с против {b:g} с"
+
+[timing]
+start = 2
+replay = 10
+
+[[lanes]]
+name = "А"
+color = "#ffb654"
+run = 4
+pause_at = 1.4
+rest = 3
+
+[[lanes]]
+name = "Б"
+color = "#72e7cf"
+run = 6
+pause_at = 0
+rest = 0
+
+[audio]
+rate = 48000
+cues = [
+    [2, 440, 0.2, 0.2], [3.4, 196, 0.25, 0.2], [6.4, 440, 0.2, 0.2],
+    [8, 784, 0.32, 0.2], [10, 523, 0.25, 0.2], [16, 784, 0.32, 0.2]
+]
