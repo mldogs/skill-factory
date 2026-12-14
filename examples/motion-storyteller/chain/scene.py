@@ -5,7 +5,11 @@ from itertools import pairwise
 
 def draw(g, t, config):
     w, h = config["video"]["width"], config["video"]["height"]
-    colors, labels, timing = config["palette"], config["labels"], config["timing"]
+    colors, labels, timing = (
+        config["palette"],
+        config["labels"][config["language"]],
+        config["timing"],
+    )
     grid = config["grid"]
     cols, rows, gap = grid["columns"], grid["rows"], grid["gap_after"]
     total = cols * rows

@@ -3,7 +3,11 @@
 
 def draw(g, t, config):
     w, h = config["video"]["width"], config["video"]["height"]
-    colors, labels, timing = config["palette"], config["labels"], config["timing"]
+    colors, labels, timing = (
+        config["palette"],
+        config["labels"][config["language"]],
+        config["timing"],
+    )
     lanes = config["lanes"]
     a, b = totals = [lane["run"] + lane["rest"] for lane in lanes]
     replay = t >= timing["replay"]
@@ -14,11 +18,11 @@ def draw(g, t, config):
         title, accent = labels["again"], colors["stop"]
         footer = labels["total"].format(a=a, b=b) if elapsed >= max(totals) else labels["replay"]
     elif elapsed >= min(totals):
-        winner = lanes[totals.index(min(totals))]
+        winner = totals.index(min(totals))
         title = labels["tie"] if a == b else labels["result"]
-        title = [line.format(winner=winner["name"]) for line in title]
+        title = [line.format(winner=labels["names"][winner]) for line in title]
         if a != b:
-            accent = winner["color"]
+            accent = lanes[winner]["color"]
 
     g.text(w / 2, h * 0.16, title[0], w * 0.105, colors["ink"], w * 0.84)
     g.text(w / 2, h * 0.235, title[1], w * 0.105, accent, w * 0.84)
@@ -30,7 +34,7 @@ def draw(g, t, config):
         progress = (elapsed - min(rest, max(0, elapsed - at))) / lane["run"]
         left, right = w * 0.135, w * 0.865
         x = left + (right - left) * max(0, min(1, progress))
-        g.text(left, y - h * 0.065, lane["name"], w * 0.068, color)
+        g.text(left, y - h * 0.065, labels["names"][i], w * 0.068, color)
         if replay:
             detail = labels["formula" if rest else "steady"].format(**lane)
             g.text(w * 0.585, y - h * 0.065, detail, w * 0.047, color, w * 0.62)

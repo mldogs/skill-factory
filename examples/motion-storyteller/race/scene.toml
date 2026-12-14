@@ -1,3 +1,4 @@
+language = "en"
 background = "#09121e"
 fonts = ["Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"]
 
@@ -13,7 +14,20 @@ soft = "#aec1d9"
 rail = "#22354a"
 stop = "#ff6471"
 
-[labels]
+[labels.en]
+names = ["A", "B"]
+question = ["WHO FINISHES", "FIRST?"]
+result = ["{winner} WINS", "WHY?"]
+tie = ["A TIE", "WHY?"]
+again = ["WATCH", "THE PAUSE"]
+choose = "Pick a lane"
+replay = "Replay"
+formula = "{run:g} s + {rest:g} s pause"
+steady = "{run:g} s nonstop"
+total = "{a:g} s vs {b:g} s"
+
+[labels.ru]
+names = ["А", "Б"]
 question = ["КТО ПРИДЁТ", "ПЕРВЫМ?"]
 result = ["ПОБЕДИЛ {winner}", "ПОЧЕМУ?"]
 tie = ["НИЧЬЯ", "ПОЧЕМУ?"]
@@ -29,14 +43,12 @@ start = 2
 replay = 10
 
 [[lanes]]
-name = "А"
 color = "#ffb654"
 run = 4
 pause_at = 1.4
 rest = 3
 
 [[lanes]]
-name = "Б"
 color = "#72e7cf"
 run = 6
 pause_at = 0

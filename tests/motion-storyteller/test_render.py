@@ -16,7 +16,7 @@ from pathlib import Path
 
 from PIL import Image
 
-SKILL = Path(__file__).resolve().parents[2] / "video" / "visual-story"
+SKILL = Path(__file__).resolve().parents[2] / "video" / "motion-storyteller"
 SCENE = """
 def draw(canvas, seconds, config):
     width = config["video"]["width"]

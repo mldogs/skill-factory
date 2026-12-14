@@ -1,3 +1,4 @@
+language = "en"
 background = "#09121e"
 fonts = ["Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"]
 
@@ -14,7 +15,14 @@ rail = "#22354a"
 on = "#72e7cf"
 stop = "#ff6471"
 
-[labels]
+[labels.en]
+question = ["WILL IT", "REACH THE END?"]
+change = ["RESTORE", "ONE LINK"]
+result = ["THE SIGNAL", "GETS THROUGH"]
+count = "Nodes reached"
+fraction = "{lit} of {total}"
+
+[labels.ru]
 question = ["ДОЙДЁТ ЛИ", "СИГНАЛ?"]
 change = ["ВЕРНЁМ", "ОДНУ СВЯЗЬ"]
 result = ["ТЕПЕРЬ", "СВЯЗЬ ЕСТЬ"]

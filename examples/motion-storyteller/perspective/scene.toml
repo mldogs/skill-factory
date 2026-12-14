@@ -1,0 +1,38 @@
+language = "en"
+background = "#070c14"
+fonts = ["Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"]
+
+[video]
+width = 540
+height = 960
+fps = 24
+duration = 8
+
+[palette]
+ink = "#fffdf6"
+steel = "#526783"
+shadow = "#121f31"
+rail = "#253a55"
+rim = "#9ebfdd"
+lamp = "#fff9d5"
+near = "#ffb642"
+far = "#44e3d3"
+
+[labels.en]
+question = ["IS HE LIFTING IT", "ALONE?"]
+result = ["ONE BEAM", "TWO PEOPLE"]
+view = "VIEW"
+
+[labels.ru]
+question = ["ОН ДЕРЖИТ БАЛКУ", "ОДИН?"]
+result = ["ОДНА БАЛКА", "ДВОЕ"]
+view = "РАКУРС"
+
+[motion]
+turn_start = 2.6
+turn_end = 5.1
+sway_hz = 0.6
+
+[audio]
+rate = 48000
+cues = [[2.6,330,0.35,0.14], [5.1,659,0.55,0.18]]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Storyteller"
+  short_description: "Cinematic 2D stick figures and animated infographics"
+  default_prompt: "Use $motion-storyteller to turn my idea into a short 2D story that works on mute. Follow the language and style of my brief."

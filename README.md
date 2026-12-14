@@ -1,74 +1,86 @@
 # Skill Factory
 
-Коллекция скиллов для [Claude Code](https://claude.com/claude-code) и Codex. Каждый скилл устанавливается отдельной папкой.
+**English** · [Русский](README.ru.md)
 
-## Каталог
+A collection of standalone skills for Claude Code and Codex. Install just the folder you need.
 
-### 📚 learning — из контента в учебные материалы
+## Video
 
-Скиллы, которые берут книгу или видео и делают из них интерактивную HTML-страницу для изучения: концепты с диаграммами и иллюстрациями, глоссарий с поиском, вопросы для самопроверки. Страницы двуязычные (русский текст, английская терминология, переключатель RU/EN) и работают локально без сервера — это один HTML-файл с относительными путями к картинкам.
+<a href="examples/motion-storyteller/README.md"><img align="right" width="124" src="examples/motion-storyteller/perspective/preview.gif" alt="Two stick figures holding a beam, seen from different angles"></a>
 
-| Скилл | Вход | Выход |
-|---|---|---|
-| [book-deepdive](learning/book-deepdive/) | Книга (название, автор) | `books/<slug>/` — разбор по частям и темам: концепты с inline-SVG-диаграммами, несколько сгенерированных иллюстраций, глоссарий, Q&A |
-| [podcast-deepdive](learning/podcast-deepdive/) | YouTube-эпизод (URL) | `podcasts/<slug>/` — разбор беседы: спикеры, главы со ссылками на нужную секунду видео, цитаты, сверенные с транскриптом, карточки разногласий, глоссарий, Q&A |
+### [Motion Storyteller](video/motion-storyteller/SKILL.md)
 
-Оба скилла работают одинаково: несколько параллельных агентов анализируют источник и проверяют факты друг за другом, результат складывается в один JSON-файл (`book.json` / `podcast.json`, контракт проверяется валидатором по JSON Schema), из которого детерминированный Python-скрипт собирает страницу. Текст и данные живут в JSON, поэтому страницу можно пересобирать сколько угодно раз.
+Short **2D stick-figure films with animated infographics**. A faceless character hesitates, the camera moves, and the same action takes on a different meaning. The default look pairs high-contrast silhouettes and pools of light with sparse captions and counters that respond to events. For a process or comparison, a moving diagram can carry the story on its own.
 
-**Пример результата:** [живая страница](https://mldogs.github.io/skill-factory/examples/podcast-deepdive/ai-first-company/ai-first-company.html) — разбор доклада «Как построить AI-First компанию» (Алексей Остриков, 48 мин), собранный скиллом `podcast-deepdive` из YouTube-ссылки. Исходные файлы примера (страница + `podcast.json` + иллюстрации) — в [`examples/podcast-deepdive/ai-first-company/`](examples/podcast-deepdive/ai-first-company/).
+Ask for a timed script, a storyboard, or an MP4 with editable source files. Specify another visual style or output language in the brief.
 
-### 🎬 video — короткие анимации
+[Watch three examples](examples/motion-storyteller/) · [Story guide](video/motion-storyteller/references/story.md) · [Rendering](video/motion-storyteller/references/render.md)
 
-[**visual-story**](video/visual-story/SKILL.md) превращает идею в сценарий по секундам, раскадровку и короткий 2D-ролик. Подходит для наглядных объяснений, экспериментов и историй с поворотом. На выходе — MP4 и редактируемая сцена.
+<br clear="right">
 
-[Три анимации с исходниками](examples/visual-story/) · [Как собрать видео](video/visual-story/references/render.md)
+## Learning
 
-## Установка
+These Claude Code skills turn a source into a bilingual, interactive HTML study guide. The text is in Russian with English terminology and a language toggle. Each guide runs locally from a single HTML page and its image directory.
 
-Клонируйте репозиторий и выберите нужный скилл.
+| Skill | Input | Output |
+| --- | --- | --- |
+| [Book Deepdive](learning/book-deepdive/) | Title and author | `books/<slug>/` with concept diagrams, illustrations, a glossary, quizzes and Q&A |
+| [Podcast Deepdive](learning/podcast-deepdive/) | YouTube link | `podcasts/<slug>/` with chapter links, verified quotes, disagreements, a glossary and Q&A |
 
-```bash
+Parallel agents analyze the source and cross-check the findings. Edit the validated `book.json` or `podcast.json` and rebuild the page with the Python renderer.
+
+[Explore the AI-First Company guide](https://mldogs.github.io/skill-factory/examples/podcast-deepdive/ai-first-company/ai-first-company.html) · [View its sources](examples/podcast-deepdive/ai-first-company/)
+
+## Install
+
+Clone the repository next to your project. Replace `your-project` with its folder name.
+
+```sh
 git clone https://github.com/mldogs/skill-factory
 ```
 
-### visual-story
+### Motion Storyteller
 
-Для Codex выполните команды из папки, в которой лежат репозиторий и ваш проект. Замените `your-project` именем проекта.
+For Codex, copy the skill into the project.
 
-```bash
+```sh
 mkdir -p your-project/.agents/skills
-cp -R skill-factory/video/visual-story your-project/.agents/skills/
+cp -R skill-factory/video/motion-storyteller your-project/.agents/skills/
 ```
 
-Для Claude Code замените `.agents` на `.claude` в обеих командах. Вызовите `$visual-story` в Codex или `/visual-story` в Claude Code.
+For Claude Code, replace `.agents` with `.claude` in both commands. Invoke `$motion-storyteller` in Codex or `/motion-storyteller` in Claude Code.
 
-> Покажи, почему длинная очередь иногда движется быстрее короткой. Дай зрителю выбрать очередь. Сначала покажи сценарий.
+> Show how the longer checkout line can move faster. Let the viewer pick a line. Use expressive stick figures, no narration, and show me the script first.
 
-Для сборки MP4 нужны `uv`, `ffmpeg` с libx264 и AAC и `ffprobe`. Сценарий можно подготовить без них. Ключи API для рендера не требуются.
+MP4 rendering uses `uv`, `ffmpeg` with libx264 and AAC, and `ffprobe`. Writing a script needs none of these. Rendering runs locally without an API key.
 
-### book-deepdive и podcast-deepdive
+### Book Deepdive and Podcast Deepdive
 
-```bash
+```sh
 mkdir -p your-project/.claude/skills
 cp -R skill-factory/learning/book-deepdive your-project/.claude/skills/
 cp -R skill-factory/learning/podcast-deepdive your-project/.claude/skills/
 ```
 
-Для установки во все проекты сразу — копируйте в `~/.claude/skills/`. После перезапуска Claude Code скиллы доступны как `/book-deepdive` и `/podcast-deepdive`.
+For all projects, copy to `~/.claude/skills/`. Restart Claude Code and use `/book-deepdive` or `/podcast-deepdive`.
 
-#### Зависимости учебных скиллов
+##<br clear="right">
 
-- **Claude Code** с инструментом Workflow — анализ построен на multi-agent workflow-скриптах.
-- **`uv`** — валидаторы схем (`validate_book.py`, `validate_podcast.py`) объявляют зависимость `jsonschema` через PEP 723 и запускаются `uv run`.
-- **`yt-dlp`** — только для podcast-deepdive, выкачивает субтитры YouTube.
-- **`.env` в корне проекта** — только для генерации иллюстраций:
-  ```
-  OPEN_ROUTER_API_KEY=sk-or-...
-  IMG_MODEL=google/gemini-3.1-flash-image-preview   # опционально
-  IMG_STYLE=...                                     # опционально, свой стиль иллюстраций
-  ```
-  Сгенерированные картинки кешируются на диске и при повторной сборке не запрашиваются заново. Без ключа скиллы работают, страница собирается без иллюстраций (SVG-диаграммы рисуются локально).
+## Learning dependencies
 
-## Лицензия
+- Claude Code with the Workflow tool for multi-agent analysis.
+- `uv` to run `validate_book.py` and `validate_podcast.py` with their declared `jsonschema` dependency.
+- `yt-dlp` for podcast subtitles only.
+- An optional `.env` in the project root for generated illustrations.
 
-MIT
+```dotenv
+OPEN_ROUTER_API_KEY=sk-or-...
+IMG_MODEL=google/gemini-3.1-flash-image-preview   # optional
+IMG_STYLE=...                                     # optional, custom art direction
+```
+
+Generated images are cached between builds. Without a key, each guide still includes locally rendered SVG diagrams.
+
+## License
+
+[MIT](LICENSE)
